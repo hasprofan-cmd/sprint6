@@ -17,7 +17,7 @@ public class MainTest {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--no-sandbox", "--headless", "--disable-dev-shm-usage");
         driver = new ChromeDriver(options);
-        driver.get("https://qa-scooter.education-services.ru/"); // Открываем главную
+        driver.get("https://qa-scooter.education-services.ru/");
 
         mainPage = new MainPage(driver);
     }

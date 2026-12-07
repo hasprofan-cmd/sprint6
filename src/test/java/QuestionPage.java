@@ -1,11 +1,11 @@
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor; // Из шпаргалки (стр. 8)
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions; // Из шпаргалки (стр. 7)
-import org.openqa.selenium.support.ui.WebDriverWait; // Из шпаргалки (стр. 6-7)
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait; //
 
-import java.time.Duration; // Для Duration.ofSeconds (стр. 7)
+import java.time.Duration;
 import java.util.List;
 
 public class QuestionPage {
@@ -46,15 +46,4 @@ public class QuestionPage {
         return panel.findElement(By.tagName("p")).getText();
     }
 
-
-    public void checkQuestion(int index, String expectedText) {
-        clickQuestion(index);
-        String actualText = getAnswerText(index);
-
-        if (!actualText.trim().equals(expectedText.trim())) {
-            throw new AssertionError("Текст ответа не совпадает.\n" +
-                    "Ожидалось: '" + expectedText + "'\n" +
-                    "Фактически: '" + actualText + "'");
-        }
-    }
 }
