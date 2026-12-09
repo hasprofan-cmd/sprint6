@@ -77,7 +77,8 @@ public class OrderFormValidationTest {
 
         orderPage.clickFinalOrder();
         orderPage.clickSuccessOrder();
-        //бага, не подтверждается заказ
+        assertTrue(orderPage.isSuccessMessageDisplayed(),
+                "Заказ не был оформлен. Всплывающее окно с сообщением об успехе не появилось.");
     }
 
     @AfterEach

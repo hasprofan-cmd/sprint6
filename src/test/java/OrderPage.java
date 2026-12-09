@@ -115,4 +115,12 @@ public class OrderPage {
     public void clickNewOrder() {
         driver.findElement(buttonNewOrder).click();
     }
+
+
+    private By successMessage = By.xpath("//div[contains(text(), 'Заказ оформлен')]");
+
+    public boolean isSuccessMessageDisplayed() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(successMessage)).isDisplayed();
+    }
 }
+
